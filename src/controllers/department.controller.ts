@@ -62,7 +62,7 @@ export const departmentController = {
             );
             res.status(200).json({
                 success: true,
-                message: "Department updated successfully",
+                message: "Department updated successfully.",
                 data: department,
             });
         } catch (error) {
