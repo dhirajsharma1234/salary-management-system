@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Salary Slip – <%= employee.name %></title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #0F1F3D;
+    --navy-mid:   #1A3260;
+    --navy-soft:  #243B6E;
+    --gold:       #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale:  #FBF5E6;
+    --white:      #FFFFFF;
+    --off-white:  #F7F8FC;
+    --slate:      #64748B;
+    --slate-light:#94A3B8;
+    --ink:        #0F172A;
+    --border:     #E2E8F0;
+    --green:      #059669;
+    --green-bg:   #ECFDF5;
+    --red:        #DC2626;
+    --red-bg:     #FEF2F2;
+    --alt-row:    #F8FAFF;
+  }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: var(--ink);
+    background: #fff;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 0;
+    margin: 0 auto;
+  }
+
+  /* ── TOP ACCENT BAR ── */
+  .accent-bar {
+    height: 5px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-soft) 50%, var(--gold) 100%);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 20px 28px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    right: -30px; top: -30px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    right: 20px; top: 20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+  }
+  .company-block {}
+  .company-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .company-tagline {
+    font-size: 9px;
+    color: var(--gold-light);
+    font-style: italic;
+    margin-top: 2px;
+    letter-spacing: 0.8px;
+  }
+  .company-meta {
+    margin-top: 10px;
+    font-size: 8px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+  .company-meta span { color: rgba(255,255,255,0.75); }
+
+  .slip-badge {
+    text-align: right;
+  }
+  .slip-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .slip-period {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-top: 4px;
+    line-height: 1;
+  }
+  .slip-period-sub {
+    font-size: 8px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .slip-id {
+    margin-top: 10px;
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 8px;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+  }
+
+  /* ── GOLD DIVIDER ── */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+    margin: 0;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .content { padding: 16px 28px; }
+
+  /* ── EMPLOYEE CARD ── */
+  .emp-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .emp-card-header {
+    background: var(--off-white);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .emp-card-header-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .emp-card-header-title {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .emp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    background: var(--white);
+  }
+  .emp-divider { background: var(--border); }
+  .emp-col { padding: 12px 16px; }
+  .emp-row {
+    display: flex;
+    align-items: baseline;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .emp-row:last-child { border-bottom: none; }
+  .emp-label {
+    font-size: 7.5px;
+    color: var(--slate-light);
+    width: 90px;
+    flex-shrink: 0;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .emp-value {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--ink);
+    flex: 1;
+  }
+  .emp-value.highlight {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* ── STATUS PILLS ── */
+  .pill {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 20px;
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── EARNINGS / DEDUCTIONS TABLE ── */
+  .ed-wrap {
+    display: grid;
+    grid-template-columns: 1fr 8px 1fr;
+    margin-bottom: 14px;
+    gap: 0;
+  }
+  .ed-gap {}
+  .ed-table {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .ed-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 8px 12px;
+    align-items: center;
+  }
+  .ed-head-earn { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%); }
+  .ed-head-ded  { background: linear-gradient(135deg, #3D1515 0%, #6B2020 100%); }
+  .ed-head-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .ed-head-sub {
+    font-size: 7px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+  }
+
+  .ed-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 5.5px 12px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .ed-row:last-child { border-bottom: none; }
+  .ed-row.alt { background: var(--alt-row); }
+  .ed-row.total-row {
+    border-top: 1.5px solid var(--border);
+    padding: 8px 12px;
+  }
+  .ed-row.total-earn { background: var(--green-bg); }
+  .ed-row.total-ded  { background: var(--red-bg); }
+
+  .ed-name {
+    font-size: 8.5px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .ed-name.zero { color: var(--slate-light); font-style: italic; font-weight: 300; }
+  .ed-amt {
+    font-size: 8.5px;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .ed-amt.earn-amt { color: var(--green); }
+  .ed-amt.ded-amt  { color: var(--red); }
+  .ed-amt.zero-amt { color: var(--slate-light); font-weight: 400; }
+  .ed-total-name { font-size: 9px; font-weight: 700; }
+  .ed-total-name.earn { color: var(--green); }
+  .ed-total-name.ded  { color: var(--red); }
+  .ed-total-amt  { font-size: 11px; font-weight: 700; }
+  .ed-total-amt.earn { color: var(--green); }
+  .ed-total-amt.ded  { color: var(--red); }
+
+  /* ── NET SALARY BOX ── */
+  .net-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 60%, #1E3F7A 100%);
+    border-radius: 10px;
+    padding: 18px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .net-box::before {
+    content: '';
+    position: absolute;
+    right: -20px; bottom: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+    background: rgba(201,168,76,0.05);
+  }
+  .net-box::after {
+    content: '';
+    position: absolute;
+    right: 30px; bottom: 10px;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .net-left { position: relative; z-index: 1; }
+  .net-label {
+    font-size: 8px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .net-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .net-words {
+    font-size: 7.5px;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+    margin-top: 8px;
+    max-width: 280px;
+  }
+  .net-right {
+    text-align: right;
+    position: relative;
+    z-index: 1;
+  }
+  .net-currency {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+    vertical-align: top;
+    line-height: 2.2;
+  }
+  .net-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .net-month {
+    font-size: 7.5px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* ── STATUTORY STRIP ── */
+  .statutory {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .statutory-head {
+    background: var(--off-white);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 14px;
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .statutory-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .stat-item {
+    padding: 9px 12px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-label {
+    font-size: 6.5px;
+    color: var(--slate-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .stat-value {
+    font-size: 8.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── LOAN SECTION (conditional) ── */
+  .loan-strip {
+    border: 1px solid #FEE2E2;
+    border-left: 3px solid var(--red);
+    border-radius: 6px;
+    padding: 9px 14px;
+    margin-bottom: 14px;
+    background: #FFF8F8;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .loan-label {
+    font-size: 8px;
+    font-weight: 600;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .loan-sub { font-size: 7.5px; color: var(--slate); }
+  .loan-amount { font-size: 13px; font-weight: 700; color: var(--red); }
+
+  /* ── SIGNATURE SECTION ── */
+  .sig-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sig-block {
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    padding: 16px 14px 10px;
+    text-align: center;
+    background: var(--off-white);
+  }
+  .sig-line {
+    border-bottom: 1px solid var(--ink);
+    margin: 0 14px 6px;
+    height: 28px;
+  }
+  .sig-label {
+    font-size: 7.5px;
+    color: var(--slate);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .seal-box {
+    border: 1.5px dashed var(--slate-light);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .seal-text { font-size: 7px; color: var(--slate-light); text-align: center; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    padding: 10px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-note {
+    font-size: 7px;
+    color: rgba(255,255,255,0.35);
+    font-style: italic;
+  }
+  .footer-meta {
+    font-size: 7px;
+    color: rgba(255,255,255,0.25);
+    text-align: right;
+    line-height: 1.6;
+  }
+  .footer-top-line {
+    height: 2px;
+    background: linear-gradient(90deg, var(--navy-soft), var(--gold), var(--navy-soft));
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP ACCENT -->
+<div class="accent-bar"></div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="company-block">
+      <div class="company-name">Punjab Container Services</div>
+      <div class="company-tagline">Logistics &amp; Container Solutions</div>
+      <div class="company-meta">
+        Plot No R7, Focal Point, Phase 5, Near Rockman Industries<br/>
+        Ludhiana – 141010, Punjab, India<br/>
+        <span>info@ddpcs.in</span> &nbsp;·&nbsp; <span>+91 161 520 3777</span> &nbsp;·&nbsp; GSTIN: <span>03AABCP1234C1Z5</span>
+      </div>
+    </div>
+    <div class="slip-badge">
+      <div class="slip-label">Salary Slip</div>
+      <div class="slip-period"><%= period %></div>
+      <div class="slip-period-sub">Pay Period</div>
+      <div class="slip-id">ID: <%= employee.employeeId %></div>
+    </div>
+  </div>
+</div>
+<div class="gold-rule"></div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+  <!-- EMPLOYEE INFORMATION -->
+  <div class="emp-card">
+    <div class="emp-card-header">
+      <div class="emp-card-header-dot"></div>
+      <div class="emp-card-header-title">Employee Information</div>
+    </div>
+    <div class="emp-grid">
+      <div class="emp-col">
+        <div class="emp-row">
+          <div class="emp-label">Full Name</div>
+          <div class="emp-value highlight"><%= employee.name %></div>
+        </div>
+        <div class="emp-row">
+          <div class="emp-label">Employee ID</div>
+          <div class="emp-value"><%= employee.employeeId %></div>
+        </div>
+        <div class="emp-row">
+          <div class="emp-label">Department</div>
+          <div class="emp-value"><%= employee.departmentId?.name || '—' %></div>
+        </div>
+        <div class="emp-row">
+          <div class="emp-label">Designation</div>
+          <div class="emp-value"><%= employee.designationId?.name || '—' %></div>
+        </div>
+      </div>
+      <div class="emp-divider"></div>
+      <div class="emp-col">
+        <div class="emp-row">
+          <div class="emp-label">Date of Joining</div>
+          <div class="emp-value"><%= employee.joiningDate ? new Date(employee.joiningDate).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}) : '—' %></div>
+        </div>
+        <div class="emp-row">
+          <div class="emp-label">Bank Account</div>
+          <div class="emp-value"><%= employee.bankDetails?.accountNumber ? 'XXXX' + employee.bankDetails.accountNumber.slice(-4) : '—' %></div>
+        </div>
+        <div class="emp-row">
+          <div class="emp-label">PAN</div>
+          <div class="emp-value"><%= employee.pan || '—' %></div>
+        </div>
+        <div class="emp-row">
+          <div class="emp-label">Status</div>
+          <div class="emp-value"><span class="pill pill-green">Active</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EARNINGS & DEDUCTIONS -->
+  <div class="section-label">Earnings &amp; Deductions</div>
+  <div class="ed-wrap">
+
+    <!-- EARNINGS -->
+    <div class="ed-table">
+      <div class="ed-head ed-head-earn">
+        <div>
+          <div class="ed-head-title">Earnings</div>
+          <div class="ed-head-sub">Gross Components</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:7px;color:rgba(255,255,255,0.45);letter-spacing:.5px;">AMOUNT (₹)</div>
+        </div>
+      </div>
+      <% const earnings = [
+        { name: 'Basic Salary',         amount: salary.basicSalary    || 0 },
+        { name: 'House Rent Allowance', amount: salary.hra            || 0 },
+        { name: 'Conveyance Allowance', amount: salary.ta             || 0 },
+        { name: 'Medical Allowance',    amount: salary.medicalAllowance || 0 },
+        { name: 'Special Allowance',    amount: salary.specialAllowance || 0 },
+        { name: 'Other Allowances',     amount: salary.otherAllowances || 0 },
+        { name: 'Overtime',             amount: salary.overtimeAmount  || 0 },
+        { name: 'Bonus',                amount: salary.bonusAmount     || 0 },
+      ]; %>
+      <% earnings.forEach(function(e, i) { %>
+        <div class="ed-row <%= i % 2 !== 0 ? 'alt' : '' %>">
+          <div class="ed-name <%= e.amount === 0 ? 'zero' : '' %>"><%= e.name %></div>
+          <div class="ed-amt <%= e.amount > 0 ? 'earn-amt' : 'zero-amt' %>">
+            <%= e.amount > 0 ? '₹ ' + e.amount.toLocaleString('en-IN') : '—' %>
+          </div>
+        </div>
+      <% }); %>
+      <div class="ed-row total-row total-earn">
+        <div class="ed-total-name earn">Gross Earnings</div>
+        <div class="ed-total-amt earn">₹ <%= (salary.totalEarnings || 0).toLocaleString('en-IN') %></div>
+      </div>
+    </div>
+
+    <div class="ed-gap"></div>
+
+    <!-- DEDUCTIONS -->
+    <div class="ed-table">
+      <div class="ed-head ed-head-ded">
+        <div>
+          <div class="ed-head-title">Deductions</div>
+          <div class="ed-head-sub">Statutory &amp; Other</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:7px;color:rgba(255,255,255,0.45);letter-spacing:.5px;">AMOUNT (₹)</div>
+        </div>
+      </div>
+      <% const deductions = [
+        { name: 'Provident Fund (PF)',  amount: salary.pfDeduction     || 0 },
+        { name: 'ESI',                  amount: salary.esiDeduction     || 0 },
+        { name: 'Professional Tax',     amount: salary.professionalTax  || 0 },
+        { name: 'Income Tax (TDS)',     amount: salary.incomeTax        || 0 },
+        { name: 'Loan Deduction',       amount: salary.loanDeduction    || 0 },
+        { name: 'Advance Deduction',    amount: salary.advanceDeduction || 0 },
+        { name: 'Other Deductions',     amount: salary.otherDeductions  || 0 },
+        { name: 'Loss of Pay',          amount: salary.lopDeduction     || 0 },
+      ]; %>
+      <% deductions.forEach(function(d, i) { %>
+        <div class="ed-row <%= i % 2 !== 0 ? 'alt' : '' %>">
+          <div class="ed-name <%= d.amount === 0 ? 'zero' : '' %>"><%= d.name %></div>
+          <div class="ed-amt <%= d.amount > 0 ? 'ded-amt' : 'zero-amt' %>">
+            <%= d.amount > 0 ? '₹ ' + d.amount.toLocaleString('en-IN') : '—' %>
+          </div>
+        </div>
+      <% }); %>
+      <div class="ed-row total-row total-ded">
+        <div class="ed-total-name ded">Total Deductions</div>
+        <div class="ed-total-amt ded">₹ <%= (salary.totalDeductions || 0).toLocaleString('en-IN') %></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NET SALARY -->
+  <div class="net-box">
+    <div class="net-left">
+      <div class="net-label">Net Payable</div>
+      <div class="net-title">Take-Home Salary</div>
+      <div class="net-words">In Words: <%= inWords %></div>
+    </div>
+    <div class="net-right">
+      <div>
+        <span class="net-currency">₹</span>
+        <span class="net-amount"><%= (salary.netSalary || 0).toLocaleString('en-IN') %></span>
+      </div>
+      <div class="net-month"><%= period %></div>
+    </div>
+  </div>
+
+  <!-- STATUTORY DETAILS -->
+  <div class="statutory">
+    <div class="statutory-head">Statutory &amp; Compliance Details</div>
+    <div class="statutory-grid">
+      <div class="stat-item">
+        <div class="stat-label">PF Account</div>
+        <div class="stat-value"><%= employee.pfAccountNumber || '—' %></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">UAN</div>
+        <div class="stat-value"><%= employee.uanNumber || '—' %></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Employee PF</div>
+        <div class="stat-value">₹ <%= (salary.pfDeduction || 0).toLocaleString('en-IN') %></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Employer PF</div>
+        <div class="stat-value">₹ <%= (salary.employerPf || salary.pfDeduction || 0).toLocaleString('en-IN') %></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">ESI</div>
+        <div class="stat-value">₹ <%= (salary.esiDeduction || 0).toLocaleString('en-IN') %></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Professional Tax</div>
+        <div class="stat-value">₹ <%= (salary.professionalTax || 0).toLocaleString('en-IN') %></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE LOAN (conditional) -->
+  <% if (activeLoans && activeLoans.length > 0) { %>
+    <% activeLoans.forEach(function(loan) { %>
+    <div class="loan-strip">
+      <div>
+        <div class="loan-label">Active Loan Deduction</div>
+        <div class="loan-sub">
+          Loan ID: <%= loan._id %> &nbsp;·&nbsp;
+          EMI this month: ₹ <%= (loan.emiAmount || 0).toLocaleString('en-IN') %> &nbsp;·&nbsp;
+          Remaining: ₹ <%= (loan.remainingAmount || 0).toLocaleString('en-IN') %>
+        </div>
+      </div>
+      <div class="loan-amount">– ₹ <%= (loan.emiAmount || 0).toLocaleString('en-IN') %></div>
+    </div>
+    <% }); %>
+  <% } %>
+
+  <!-- SIGNATURES -->
+  <div class="sig-row">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-label">Employee Signature</div>
+    </div>
+    <div class="sig-block" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div class="seal-box">
+        <div class="seal-text">Company<br/>Seal</div>
+      </div>
+      <div class="sig-label">Official Seal</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-label">Authorized Signatory</div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<!-- FOOTER -->
+<div class="footer-top-line"></div>
+<div class="footer">
+  <div class="footer-note">
+    This is a system-generated salary slip and does not require a physical signature.
+    <% if (latestIncrement) { %>
+      &nbsp;·&nbsp; Last increment effective: <%= new Date(latestIncrement.effectiveDate).toLocaleDateString('en-IN') %>
+    <% } %>
+  </div>
+  <div class="footer-meta">
+    Generated: <%= new Date().toLocaleString('en-IN') %><br/>
+    Confidential – Punjab Container Services
+  </div>
+</div>
+
+</body>
+</html>

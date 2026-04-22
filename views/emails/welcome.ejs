@@ -1,0 +1,33 @@
+<%- include('base-header', { logoCid, company }) %>
+
+<h1>Welcome to <%= company.name %>! &#127881;</h1>
+<p>Dear <strong><%= employeeName %></strong>,</p>
+<p>We are delighted to welcome you to the team. Your employee account has been successfully created.</p>
+
+<div class="highlight-box">
+  <p style="margin:0 0 10px;font-size:13px;font-weight:600;color:#1e40af;">Your Login Credentials</p>
+  <table style="width:100%;font-size:13px;border-collapse:collapse;">
+    <tr>
+      <td style="padding:5px 0;color:#6b7280;width:140px;">Employee ID</td>
+      <td style="font-weight:700;color:#1e3a5f;letter-spacing:1px;"><%= employeeId %></td>
+    </tr>
+    <tr>
+      <td style="padding:5px 0;color:#6b7280;">Temporary Password</td>
+      <td style="font-weight:700;color:#1e3a5f;font-family:monospace;font-size:14px;"><%= temporaryPassword %></td>
+    </tr>
+  </table>
+</div>
+
+<p style="color:#dc2626;font-size:13px;">&#9888;&#65039; <strong>Please change your password immediately after your first login.</strong></p>
+
+<p style="text-align:center;margin:24px 0;">
+  <a href="<%= loginUrl %>" class="btn">Login to Your Account</a>
+</p>
+
+<hr class="divider">
+<p style="font-size:12px;color:#8a94a6;">
+  If you did not expect this email or need help, contact HR at
+  <a href="mailto:<%= company.email %>" style="color:#2563eb;"><%= company.email %></a>.
+</p>
+
+<%- include('base-footer', { company }) %>

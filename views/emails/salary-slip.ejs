@@ -1,0 +1,44 @@
+<%- include('base-header', { logoCid, company }) %>
+
+<h1>Salary Slip — <%= monthName %> <%= year %></h1>
+<p>Dear <strong><%= employeeName %></strong>,</p>
+<p>Your salary slip for <strong><%= monthName %> <%= year %></strong> has been processed and approved. Please find the details below.</p>
+
+<div class="highlight-box">
+  <p style="margin:0;font-size:13px;color:#1e40af;font-weight:600;">NET SALARY CREDITED</p>
+  <div class="amount">Rs. <%= netSalary.toLocaleString('en-IN', { minimumFractionDigits: 2 }) %></div>
+  <p style="margin:4px 0 0;font-size:12px;color:#3b82f6;"><%= monthName %> <%= year %></p>
+</div>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;">
+  <tr style="background:#f8fafc;">
+    <td style="padding:8px 12px;border:1px solid #e8ecf0;color:#6b7280;width:50%;">Employee Name</td>
+    <td style="padding:8px 12px;border:1px solid #e8ecf0;font-weight:600;"><%= employeeName %></td>
+  </tr>
+  <tr>
+    <td style="padding:8px 12px;border:1px solid #e8ecf0;color:#6b7280;">Pay Period</td>
+    <td style="padding:8px 12px;border:1px solid #e8ecf0;font-weight:600;"><%= monthName %> <%= year %></td>
+  </tr>
+  <tr style="background:#f8fafc;">
+    <td style="padding:8px 12px;border:1px solid #e8ecf0;color:#6b7280;">Net Salary</td>
+    <td style="padding:8px 12px;border:1px solid #e8ecf0;font-weight:600;color:#15803d;">Rs. <%= netSalary.toLocaleString('en-IN') %></td>
+  </tr>
+</table>
+
+<% if (hasPdf) { %>
+<p style="font-size:13px;color:#444;">
+  &#128206; <strong>Salary slip PDF is attached</strong> to this email for your records.
+</p>
+<% } else { %>
+<p style="font-size:13px;color:#444;">
+  Login to the portal to view and download your complete salary slip with full breakup.
+</p>
+<% } %>
+
+<hr class="divider">
+<p style="font-size:12px;color:#8a94a6;">
+  If you have any queries regarding your salary, please contact the HR department at
+  <a href="mailto:<%= company.email %>" style="color:#2563eb;"><%= company.email %></a>.
+</p>
+
+<%- include('base-footer', { company }) %>

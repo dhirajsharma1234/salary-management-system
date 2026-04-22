@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; font-size: 12px; color: #333; background: #fff; }
+
+  /* ── Header ── */
+  .header {
+    background: #1e3a5f;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .company-logo {
+    width: 65px; height: 65px;
+    object-fit: contain;
+    background: white;
+    border-radius: 6px;
+    padding: 4px;
+  }
+  .company-name { font-size: 20px; font-weight: bold; letter-spacing: 1px; }
+  .company-sub  { font-size: 10px; opacity: 0.75; margin-top: 3px; }
+  .header-right { text-align: right; font-size: 10.5px; line-height: 1.9; opacity: 0.9; }
+
+  /* ── Slip title bar ── */
+  .slip-title {
+    background: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 4px;
+  }
+  .slip-period {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    background: #eff6ff;
+    padding: 7px 30px;
+    font-size: 11.5px;
+    color: #1e3a5f;
+    font-weight: 600;
+    border-bottom: 2px solid #2563eb;
+  }
+  .badge {
+    display: inline-block; padding: 2px 10px;
+    border-radius: 10px; font-size: 10px; font-weight: 700; text-transform: uppercase;
+  }
+  .badge-approved { background: #dcfce7; color: #16a34a; }
+  .badge-paid     { background: #dbeafe; color: #1d4ed8; }
+  .badge-draft    { background: #f3f4f6; color: #6b7280; }
+  .badge-pending  { background: #fef9c3; color: #854d0e; }
+  .badge-rejected { background: #fee2e2; color: #991b1b; }
+
+  /* ── Content area ── */
+  .content { padding: 20px 30px; }
+
+  /* ── Employee / Payment info grid ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .info-panel { padding: 13px 16px; }
+  .info-panel:first-child { border-right: 1px solid #e2e8f0; }
+  .info-panel h4 {
+    color: #1e3a5f; font-size: 10px;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 9px; padding-bottom: 5px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .info-row { display: flex; margin-bottom: 5px; font-size: 11px; }
+  .info-lbl { color: #6b7280; min-width: 128px; }
+  .info-val { font-weight: 600; color: #111; }
+
+  /* ── Attendance ── */
+  .section-label {
+    font-size: 10px; text-transform: uppercase;
+    letter-spacing: 1px; color: #1e3a5f;
+    font-weight: 700; margin-bottom: 6px;
+  }
+  .att-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+  .att-table th {
+    background: #1e3a5f; color: white;
+    padding: 8px 10px; text-align: center;
+    font-size: 10.5px; letter-spacing: 0.5px;
+  }
+  .att-table td {
+    padding: 8px 10px; text-align: center;
+    border: 1px solid #e2e8f0;
+    font-weight: 600; background: #f8fafc; font-size: 12px;
+  }
+
+  /* ── Earnings / Deductions ── */
+  .sal-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px; margin-bottom: 18px;
+  }
+  .sal-table { width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden; }
+  .sal-table thead th {
+    padding: 9px 12px; text-align: left;
+    font-size: 10.5px; letter-spacing: 0.5px;
+  }
+  .earn-hd  { background: #16a34a; color: white; }
+  .dedu-hd  { background: #dc2626; color: white; }
+  .sal-table thead th:last-child { text-align: right; }
+  .sal-table td {
+    padding: 6px 12px; border-bottom: 1px solid #f1f5f9; font-size: 11px;
+  }
+  .sal-table td:last-child { text-align: right; font-weight: 600; }
+  .sal-table tr:nth-child(even) td { background: #f8fafc; }
+  .total-earn td {
+    background: #f0fdf4 !important; font-weight: 700 !important;
+    border-top: 2px solid #16a34a; color: #15803d; font-size: 12px !important;
+  }
+  .total-dedu td {
+    background: #fef2f2 !important; font-weight: 700 !important;
+    border-top: 2px solid #dc2626; color: #b91c1c; font-size: 12px !important;
+  }
+  .nil-row td { text-align: center !important; color: #9ca3af; font-style: italic; }
+
+  /* ── Net Salary ── */
+  .net-box {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: white; padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-radius: 6px; margin-bottom: 16px;
+  }
+  .net-label  { font-size: 13px; letter-spacing: 2px; font-weight: 600; opacity: 0.9; }
+  .net-amount { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+
+  /* ── Remarks ── */
+  .remarks-box {
+    background: #fffbeb; border-left: 3px solid #f59e0b;
+    padding: 8px 13px; margin-bottom: 16px; font-size: 11px; border-radius: 2px;
+  }
+
+  /* ── Signatures ── */
+  .sigs {
+    display: flex; justify-content: space-between;
+    padding-top: 14px; border-top: 1px dashed #cbd5e1; margin-top: 10px;
+  }
+  .sig-block { text-align: center; width: 160px; }
+  .sig-line  { border-top: 1px solid #475569; margin-top: 38px; margin-bottom: 5px; }
+  .sig-lbl   { font-size: 9.5px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center; font-size: 9px; color: #94a3b8;
+    padding: 9px 30px; border-top: 1px solid #e2e8f0; margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<div class="header">
+  <div class="header-left">
+    <% if (logoBase64) { %>
+      <img src="<%= logoBase64 %>" class="company-logo" alt="Logo">
+    <% } %>
+    <div>
+      <div class="company-name"><%= company.name %></div>
+      <div class="company-sub">Employee Management System</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div><%= company.address %></div>
+    <div><%= company.city %></div>
+    <div>&#9993; <%= company.email %></div>
+    <div>&#9742; <%= company.phone %></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ TITLE ═══════════════════ -->
+<div class="slip-title">SALARY SLIP</div>
+<div class="slip-period">
+  <span>Pay Period: <strong><%= monthName %> <%= salary.year %></strong></span>
+  <span>|</span>
+  <span>Status: <span class="badge badge-<%= salary.status %>"><%= salary.status %></span></span>
+  <span>|</span>
+  <span>Generated: <%= new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) %></span>
+</div>
+
+<div class="content">
+
+  <!-- ═══ EMPLOYEE INFO ═══ -->
+  <div class="info-grid">
+    <div class="info-panel">
+      <h4>Employee Information</h4>
+      <div class="info-row"><span class="info-lbl">Employee ID</span><span class="info-val"><%= employee.employeeId %></span></div>
+      <div class="info-row"><span class="info-lbl">Full Name</span><span class="info-val"><%= employee.name %></span></div>
+      <div class="info-row"><span class="info-lbl">Designation</span><span class="info-val"><%= employee.designationId ? employee.designationId.name : 'N/A' %></span></div>
+      <div class="info-row"><span class="info-lbl">Department</span><span class="info-val"><%= employee.departmentId ? employee.departmentId.name : 'N/A' %></span></div>
+      <div class="info-row"><span class="info-lbl">Date of Joining</span><span class="info-val"><%= employee.joiningDate ? new Date(employee.joiningDate).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}) : 'N/A' %></span></div>
+    </div>
+    <div class="info-panel">
+      <h4>Payment Information</h4>
+      <div class="info-row"><span class="info-lbl">Email</span><span class="info-val"><%= employee.email %></span></div>
+      <div class="info-row"><span class="info-lbl">Phone</span><span class="info-val"><%= employee.phone || 'N/A' %></span></div>
+      <% if (employee.bankDetails && employee.bankDetails.bankName) { %>
+      <div class="info-row"><span class="info-lbl">Bank Name</span><span class="info-val"><%= employee.bankDetails.bankName %></span></div>
+      <div class="info-row"><span class="info-lbl">Account No.</span><span class="info-val">****<%= employee.bankDetails.accountNumber ? employee.bankDetails.accountNumber.slice(-4) : 'XXXX' %></span></div>
+      <div class="info-row"><span class="info-lbl">IFSC Code</span><span class="info-val"><%= employee.bankDetails.ifscCode || 'N/A' %></span></div>
+      <% } %>
+      <% if (employee.panNumber) { %>
+      <div class="info-row"><span class="info-lbl">PAN Number</span><span class="info-val"><%= employee.panNumber %></span></div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- ═══ ATTENDANCE ═══ -->
+  <div class="section-label">Attendance Summary</div>
+  <table class="att-table">
+    <thead>
+      <tr>
+        <th>Working Days</th>
+        <th>Days Present</th>
+        <th>Days Absent</th>
+        <th>Half Days</th>
+        <th>Paid Days</th>
+        <th>Per Day Salary</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><%= salary.totalWorkingDays %></td>
+        <td><%= salary.presentDays %></td>
+        <td><%= salary.absentDays %></td>
+        <td><%= salary.halfDays %></td>
+        <td><%= salary.paidDays %></td>
+        <td>Rs. <%= (salary.perDaySalary || 0).toLocaleString('en-IN') %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═══ EARNINGS & DEDUCTIONS ═══ -->
+  <div class="sal-grid">
+
+    <!-- Earnings -->
+    <table class="sal-table">
+      <thead>
+        <tr class="earn-hd">
+          <th>Earnings</th>
+          <th>Amount (Rs.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Basic Salary</td><td><%= salary.basicSalary.toLocaleString('en-IN') %></td></tr>
+        <% if (salary.hra > 0) { %>
+        <tr><td>House Rent Allowance (HRA)</td><td><%= salary.hra.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (salary.da > 0) { %>
+        <tr><td>Dearness Allowance (DA)</td><td><%= salary.da.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (salary.ta > 0) { %>
+        <tr><td>Travel Allowance (TA)</td><td><%= salary.ta.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (salary.otherAllowances > 0) { %>
+        <tr><td>Other Allowances</td><td><%= salary.otherAllowances.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (salary.bonusAmount > 0) { %>
+        <tr><td>Bonus</td><td><%= salary.bonusAmount.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (salary.overtimeAmount > 0) { %>
+        <tr><td>Overtime</td><td><%= salary.overtimeAmount.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <tr class="total-earn"><td>Total Earnings</td><td><%= salary.totalEarnings.toLocaleString('en-IN') %></td></tr>
+      </tbody>
+    </table>
+
+    <!-- Deductions -->
+    <table class="sal-table">
+      <thead>
+        <tr class="dedu-hd">
+          <th>Deductions</th>
+          <th>Amount (Rs.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (salary.pfDeduction > 0) { %>
+        <tr><td>Provident Fund (PF 12%)</td><td><%= salary.pfDeduction.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (salary.professionalTax > 0) { %>
+        <tr><td>Professional Tax</td><td><%= salary.professionalTax.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (salary.incomeTax > 0) { %>
+        <tr><td>Income Tax (TDS)</td><td><%= salary.incomeTax.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (salary.loanDeduction > 0) { %>
+        <tr><td>Loan Deduction</td><td><%= salary.loanDeduction.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (salary.otherDeductions > 0) { %>
+        <tr><td>Other Deductions</td><td><%= salary.otherDeductions.toLocaleString('en-IN') %></td></tr>
+        <% } %>
+        <% if (!salary.pfDeduction && !salary.professionalTax && !salary.incomeTax && !salary.loanDeduction && !salary.otherDeductions) { %>
+        <tr class="nil-row"><td colspan="2">No deductions applicable</td></tr>
+        <% } %>
+        <tr class="total-dedu"><td>Total Deductions</td><td><%= salary.totalDeductions.toLocaleString('en-IN') %></td></tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <!-- ═══ NET SALARY ═══ -->
+  <div class="net-box">
+    <div>
+      <div class="net-label">NET SALARY PAYABLE</div>
+    </div>
+    <div class="net-amount">Rs. <%= salary.netSalary.toLocaleString('en-IN', { minimumFractionDigits: 2 }) %></div>
+  </div>
+
+  <!-- ═══ REMARKS ═══ -->
+  <% if (salary.remarks) { %>
+  <div class="remarks-box">
+    <strong>Remarks:</strong> <%= salary.remarks %>
+  </div>
+  <% } %>
+
+  <!-- ═══ SIGNATURES ═══ -->
+  <div class="sigs">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-lbl">Authorized Signatory</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-lbl">HR Manager</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-lbl">Employee Signature</div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<div class="footer">
+  This is a system-generated salary slip. | <%= company.name %> &nbsp;|&nbsp; <%= company.address %>, <%= company.city %> &nbsp;|&nbsp; <%= company.email %>
+</div>
+
+</body>
+</html>
