@@ -1,6 +1,38 @@
-node_modules
+# dependencies
+node_modules/
 
-docs
+docs/
 
+# env files
 .env
-.env.example
+.env.*.local
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# build output
+dist/
+build/
+
+# cache
+.cache/
+.next/
+out/
+
+# coverage
+coverage/
+
+# IDE/editor
+.vscode/
+.idea/
+
+# optional
+*.tsbuildinfo
